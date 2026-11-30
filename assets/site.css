@@ -112,8 +112,8 @@ body{padding-bottom:76px}
 .cart-line{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1.5px dashed rgba(27,42,74,.35)}
 .cart-thumb{width:72px;height:72px;border-radius:14px;background:var(--c,var(--pink));border:2px solid var(--navy);display:grid;place-items:center;padding:6px}
 .cart-thumb .stack{position:relative;width:100%;height:100%}
-.cart-thumb .stack svg{position:absolute;width:62%;}
-.cart-thumb .stack svg:nth-child(1){left:0;top:0}.cart-thumb .stack svg:nth-child(2){right:0;top:10%}.cart-thumb .stack svg:nth-child(3){left:20%;bottom:0}
+.cart-thumb .stack .pin{position:absolute;width:62%;}
+.cart-thumb .stack .pin:nth-child(1){left:0;top:0}.cart-thumb .stack .pin:nth-child(2){right:0;top:10%}.cart-thumb .stack .pin:nth-child(3){left:20%;bottom:0}
 .cart-line h3{font-size:1rem;margin:0 0 2px}
 .cart-line small{display:block;font-size:.82rem;line-height:1.35}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--navy);border-radius:999px;background:var(--cream);margin-top:8px}
@@ -164,8 +164,8 @@ dialog::backdrop{background:rgba(27,42,74,.5)}
 .coll-card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 11px 0 var(--navy)}
 .coll-card h3{font-size:1.8rem;margin-bottom:6px}
 .coll-card .pins3{display:flex;justify-content:center;gap:0;margin:auto 0 14px;padding-top:8px}
-.coll-card .pins3 svg{width:42%;margin:0 -6%}
-.coll-card .pins3 svg:nth-child(1){transform:rotate(-10deg)}.coll-card .pins3 svg:nth-child(3){transform:rotate(9deg)}
+.coll-card .pins3 .pin{width:42%;margin:0 -6%}
+.coll-card .pins3 .pin:nth-child(1){transform:rotate(-10deg)}.coll-card .pins3 .pin:nth-child(3){transform:rotate(9deg)}
 .coll-card .go{font:600 1rem/1 var(--head);display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .coll-card .go::after{content:"";width:22px;height:2.5px;background:var(--navy);transition:width .3s}
 .coll-card:hover .go::after{width:36px}
@@ -198,8 +198,8 @@ dialog::backdrop{background:rgba(27,42,74,.5)}
 @media (min-width:1100px){.bundle-grid.three{grid-template-columns:repeat(3,1fr)}}
 .bundle{--c:var(--mint);display:flex;flex-direction:column;background:var(--c);border:2.5px solid var(--navy);border-radius:var(--r);padding:20px;box-shadow:0 5px 0 var(--navy);position:relative}
 .bundle .fan{display:flex;justify-content:center;margin:6px 0 14px;min-height:120px;align-items:center}
-.bundle .fan svg{width:min(96px,24%);margin:0 -2%;transition:transform .3s var(--ease)}
-.bundle .fan svg:nth-child(odd){transform:rotate(-8deg)}.bundle .fan svg:nth-child(even){transform:rotate(7deg) translateY(8px)}
+.bundle .fan .pin{width:min(96px,24%);margin:0 -2%;transition:transform .3s var(--ease)}
+.bundle .fan .pin:nth-child(odd){transform:rotate(-8deg)}.bundle .fan .pin:nth-child(even){transform:rotate(7deg) translateY(8px)}
 .bundle:hover .fan svg{transform:rotate(0) translateY(-4px)}
 .bundle h3{font-size:1.5rem;margin:6px 0}
 .bundle .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
@@ -294,7 +294,7 @@ dialog::backdrop{background:rgba(27,42,74,.5)}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
 .thumbs button{aspect-ratio:1/1;border:2px solid var(--navy);border-radius:14px;background:var(--c);padding:6px;cursor:pointer;overflow:hidden;min-height:44px}
 .thumbs button[aria-current=true]{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 5px var(--gold)}
-.thumbs button svg{width:100%;height:100%}
+.thumbs button svg,.thumbs button img{width:100%;height:100%;object-fit:contain}
 .pdp h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:8px}
 .pdp .price-row{display:flex;gap:10px;align-items:center;font:700 1.6rem/1 var(--head);margin:6px 0 18px}
 .swatches{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0;border:0;padding:0}
@@ -330,7 +330,7 @@ dialog::backdrop{background:rgba(27,42,74,.5)}
 .complete{display:grid;gap:18px;align-items:center;background:var(--c);border:2.5px solid var(--navy);border-radius:var(--r);padding:22px;box-shadow:0 5px 0 var(--navy)}
 @media (min-width:860px){.complete{grid-template-columns:1fr 1.2fr auto}}
 .complete .fan{display:flex;justify-content:center}
-.complete .fan svg{width:84px;margin:0 -8px}
+.complete .fan .pin{width:84px;margin:0 -8px}
 
 /* drops */
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:20px 0}
@@ -445,3 +445,117 @@ svg[hidden]{display:none!important}
 .story :focus-visible{outline-color:var(--navy)}
 .section h2{letter-spacing:.3px}
 .sec-head h2,.coll-hero h1,.page-hero h1{text-transform:uppercase;letter-spacing:.5px}
+
+/* =====================================================================
+   GEO'S DIRECTION (Nov 30): dark navy store, gold accents, lit display
+   cases, yellow crown logo. Pastels stay as collection accents only.
+   ===================================================================== */
+:root{
+  --cream:#0E1832;      /* page background (dark navy) */
+  --cream-2:#152241;    /* raised surface */
+  --navy:#FFF6E6;       /* ink and outlines (warm white) */
+  --navy-2:#24365E;
+  --ink-dark:#0B1428;   /* text on gold and pastel */
+  --deep:#070D1D;
+  --gold:#E9B949; --gold-2:#C99A2E; --yellow:#FFD23F;
+  --line:rgba(233,185,73,.42);
+  --glow:0 18px 40px -18px rgba(0,0,0,.8);
+}
+body{background:var(--cream)}
+.sample-banner{background:var(--deep);color:var(--navy);border-bottom:1px solid var(--line)}
+.site-head{background:rgba(14,24,50,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand .wordmark{width:176px}
+.slogan{color:var(--yellow)}
+@media (max-width:520px){.brand .wordmark{width:146px}}
+.main-nav a:hover,.main-nav button:hover,.main-nav [aria-current=page],.menu-list a:hover{background:var(--navy-2)}
+.shop-panel{box-shadow:var(--glow);border-color:var(--line)}
+.shop-panel a:hover{color:var(--ink-dark)}
+.icon-btn{border-color:var(--line)}
+.count{color:var(--ink-dark)}
+
+/* buttons: gold */
+.btn,.hero .btn{background:var(--gold);color:var(--ink-dark);border-color:var(--gold);box-shadow:0 4px 0 var(--gold-2)}
+.btn:hover,.hero .btn:hover{box-shadow:0 6px 0 var(--gold-2);background:var(--yellow);border-color:var(--yellow)}
+.btn:active{box-shadow:0 1px 0 var(--gold-2)}
+.btn--light,.hero .btn--light,.story .btn--light{background:transparent;color:var(--navy);border-color:var(--navy);box-shadow:none}
+.btn--light:hover,.hero .btn--light:hover{background:var(--navy-2);color:var(--navy);border-color:var(--navy);box-shadow:none}
+.card .add:hover{background:var(--yellow)}
+.btn--light.add{color:var(--navy)}
+
+/* tags and notes */
+.tag{border-color:var(--line)}
+.tag--geo{background:var(--gold);color:var(--ink-dark);border-color:var(--gold)}
+.tag--ask,.ask,.notice,.alert,.foot-geo a,.pdp a.tag,.chips li,.flow li,.msg-head,.dash div,.checklist li.have,.cl-seg input:checked+label{color:var(--ink-dark)}
+.ask{border-color:var(--ink-dark)}
+.ask .tag,.alert .tag{color:var(--ink-dark);border-color:var(--ink-dark)}
+.alert .ic{background:var(--ink-dark);color:var(--yellow)}
+
+/* lines and shadows: gold hairlines, soft depth */
+.coll-card,.card,.bundle,.panel,.toolbar,.rev-card,.gallery-main,.thumbs button,.countdown div,.checklist li,.faq details,.ops,.msg,.complete,.soon,dialog,.field input,.field select,.field textarea,.qty,.chipset button,.sort select,.seg label,.swatches label,.wear-strip figure,.story .wear-strip figure,.progress{border-color:var(--line)}
+.coll-card,.card,.bundle,.complete,.ops,.msg,.countdown div,.alert,dialog{box-shadow:var(--glow)}
+.card:hover,.coll-card:hover{box-shadow:0 26px 50px -20px rgba(0,0,0,.9),0 0 0 1px var(--gold)}
+.card-media{border-bottom-color:var(--line)}
+.acc,.acc:last-child{border-color:var(--line)}
+.cart-line{border-bottom-color:var(--line)}
+.sort select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FFF6E6' stroke-width='2.5' fill='none'/%3E%3C/svg%3E")}
+
+/* lit display cases (like the shelves in Geo's store art) */
+.card-media,.gallery-main,.thumbs button,.cart-thumb{background:radial-gradient(70% 70% at 50% 42%,color-mix(in srgb,var(--c,var(--gold)) 38%,#22335C) 0%,#121F3D 62%,#0B1428 100%)}
+.card-media .pin,.gallery-main .pin{filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.pin-img{width:100%;height:auto;display:block;transition:transform .35s var(--ease)}
+.gallery-main .slide.zoom .pin-img{width:190%;max-width:none}
+.coll-card{background:radial-gradient(80% 60% at 50% 75%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),var(--cream-2);border-top:6px solid var(--c)}
+.coll-card .pins3 .pin{width:46%;margin:0 -7%}
+.bundle{background:radial-gradient(80% 50% at 50% 22%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--cream-2);border-top:6px solid var(--c)}
+.soon{background:var(--cream-2);border-color:var(--c,var(--line))}
+.complete{background:radial-gradient(60% 80% at 15% 50%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),var(--cream-2);border-top:6px solid var(--c)}
+.page-hero,.coll-hero{background:radial-gradient(60% 90% at 85% 40%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),radial-gradient(rgba(255,246,230,.08) 1.4px,transparent 1.6px) 0 0/22px 22px,var(--deep);border-bottom:1px solid var(--line)}
+.coll-hero{border-top:6px solid var(--c)}
+.page-hero{border-top:6px solid var(--c,var(--gold))}
+.coll-hero blockquote{background:rgba(255,246,230,.06);border-left-color:var(--c)}
+.coll-hero .tagline{color:var(--c)}
+
+/* hero */
+.hero{background-color:var(--deep);color:var(--navy);background-image:radial-gradient(55% 70% at 75% 45%,rgba(233,185,73,.22),transparent 70%),radial-gradient(rgba(255,246,230,.09) 1.6px,transparent 1.8px);background-size:auto,22px 22px;border-bottom:1px solid var(--line)}
+.hero h1,.hero .lede,.hero .fine{color:var(--navy)}
+.hero h1 span:nth-child(2){color:var(--yellow)}
+.hero .hero-pins .board{background:radial-gradient(circle at 50% 45%,#2A3D6B,#121F3D 70%);border:2px solid var(--gold);box-shadow:0 0 0 10px rgba(233,185,73,.12),0 30px 60px -20px rgba(0,0,0,.8)}
+.hero .hp{filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.marquee{background:var(--gold);color:var(--ink-dark);border-top:0;border-bottom:1px solid var(--line)}
+.marquee-track span::after{background:var(--ink-dark)}
+
+/* story, signup, footer, bars */
+.story{background:var(--cream-2);color:var(--navy);border-color:var(--line)}
+.story h2,.story h3{color:var(--navy)}
+.story .chips li{border-color:transparent}
+.story :focus-visible{outline-color:var(--yellow)}
+.signup{background:radial-gradient(60% 80% at 10% 50%,rgba(189,232,214,.16),transparent 70%),var(--deep);border-color:var(--line)}
+.site-foot,.tabbar{background:var(--deep);color:var(--navy)}
+.site-foot{border-top:1px solid var(--line)}
+.foot-grid h2{color:var(--yellow)}
+.foot-bottom{border-top-color:var(--line)}
+.tabbar{border-top:1px solid var(--line)}
+.tabbar a,.tabbar button{color:var(--navy)}
+.tabbar [aria-current=page]{background:var(--navy-2);color:var(--yellow)}
+.drawer{border-color:var(--line)}
+.drawer-head{background:var(--deep);color:var(--navy);border-bottom:1px solid var(--line)}
+.drawer-head .icon-btn{background:var(--deep);border-color:var(--line);color:var(--navy)}
+.drawer-foot{border-top-color:var(--line)}
+.pick-bar{background:var(--gold);color:var(--ink-dark);box-shadow:var(--glow)}
+.pick-bar .btn{background:var(--ink-dark);color:var(--yellow);border-color:var(--ink-dark)}
+.pick-bar .btn:focus-visible{outline-color:var(--ink-dark)}
+.checklist li .pin{width:70%;margin:0 auto 6px;opacity:.35;filter:grayscale(1)}
+.checklist li.have .pin{opacity:1;filter:none}
+.checklist li.have{border-color:var(--gold)}
+.swatches input:checked+label .sw{border-color:var(--ink-dark);box-shadow:0 0 0 2px var(--navy)}
+.sticky-buy{border-top:1px solid var(--line);background:var(--deep)}
+.ph-pins .hp .pin{filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+@media (prefers-reduced-motion:reduce){.pin-img{transition:none}}
+.coll-card .pins3 .pin-img{width:38%;margin:0 -3%}
+.coll-card .pins3 .pin-img:nth-child(2){transform:translateY(-8px)}
+.coll-card .pins3 .pin-img{width:38%;margin:0 -3%}
+.bundle .fan .pin-img{width:min(120px,30%);margin:0 -3%}
+.coll-card{overflow:hidden}
+@media (max-width:859px){.hero-pins{max-width:min(240px,56vw)}.hero-grid{padding-top:12px}}
+@media (min-width:860px){.hero h1{font-size:clamp(3rem,7.4vw,6.6rem)}.hero-grid{padding:40px 0 56px}}
+@media (min-width:860px) and (max-width:999px){.hero-pins{max-width:400px}}

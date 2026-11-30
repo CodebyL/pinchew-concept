@@ -411,3 +411,13 @@ svg[hidden]{display:none!important}
 .pick-bar .btn{background:var(--cream);color:var(--navy);border-color:var(--cream);box-shadow:none}
 .pick-bar .btn:focus-visible{outline-color:var(--yellow)}
 @media (min-width:1000px){.pick-bar{bottom:16px}}
+@media (max-width:859px){
+  .hero-pins{max-width:min(250px,64vw)}
+  .hero h1{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .hero h1 span{display:inline}
+  .hero-grid{gap:14px;padding:16px 0 32px}
+  .hero .lede{font-size:1.05rem;margin-bottom:0}
+  .hero-actions{margin-top:16px}
+}
+.hero-grid>*{min-width:0}
+@media (min-width:860px){.ph-pins .hp{width:clamp(96px,10.5vw,150px)}.ph-pins{min-width:0}}

@@ -421,3 +421,27 @@ svg[hidden]{display:none!important}
 }
 .hero-grid>*{min-width:0}
 @media (min-width:860px){.ph-pins .hp{width:clamp(96px,10.5vw,150px)}.ph-pins{min-width:0}}
+
+/* ---- Streetwear direction (differs from Zarin's soft blush look) ---- */
+.btn{box-shadow:0 4px 0 var(--pink)}
+.btn:hover{box-shadow:0 6px 0 var(--pink)}
+.btn:active{box-shadow:0 1px 0 var(--pink)}
+.hero{background-color:var(--navy);color:var(--cream);background-image:radial-gradient(rgba(255,248,238,.13) 1.6px,transparent 1.8px);background-size:22px 22px}
+.hero h1{color:var(--cream)}
+.hero h1 span:nth-child(2){color:var(--pink)}
+.hero .lede{color:var(--cream)}
+.hero .btn{background:var(--pink);color:var(--navy);border-color:var(--pink);box-shadow:0 4px 0 var(--cream)}
+.hero .btn:hover{box-shadow:0 6px 0 var(--cream)}
+.hero .btn--light{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none}
+.hero .hero-pins .board{background:var(--cream);border:3px solid var(--cream);box-shadow:0 0 0 10px rgba(246,198,212,.35)}
+.hero .fine{color:var(--cream)}
+.marquee{background:var(--pink);color:var(--navy);border-top:2.5px solid var(--navy)}
+.marquee-track span::after{background:var(--navy)}
+.story{background:var(--mint);color:var(--navy);border-top:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy)}
+.story h2,.story h3{color:var(--navy)}
+.story .chips li{border-color:var(--navy)}
+.story .wear-strip figure{border-color:var(--navy)}
+.story .btn--light{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.story :focus-visible{outline-color:var(--navy)}
+.section h2{letter-spacing:.3px}
+.sec-head h2,.coll-hero h1,.page-hero h1{text-transform:uppercase;letter-spacing:.5px}

@@ -559,3 +559,8 @@ body{background:var(--cream)}
 @media (max-width:859px){.hero-pins{max-width:min(240px,56vw)}.hero-grid{padding-top:12px}}
 @media (min-width:860px){.hero h1{font-size:clamp(3rem,7.4vw,6.6rem)}.hero-grid{padding:40px 0 56px}}
 @media (min-width:860px) and (max-width:999px){.hero-pins{max-width:400px}}
+/* Geo's approved logo */
+.brand .logo{width:168px;height:auto;display:block}
+.foot-brand .logo{width:220px;height:auto;margin-bottom:12px}
+@media (max-width:520px){.brand .logo{width:136px}}
+@media (min-width:1000px){.brand .logo{width:200px}}

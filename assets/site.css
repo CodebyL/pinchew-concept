@@ -564,3 +564,5 @@ body{background:var(--cream)}
 .foot-brand .logo{width:220px;height:auto;margin-bottom:12px}
 @media (max-width:520px){.brand .logo{width:136px}}
 @media (min-width:1000px){.brand .logo{width:200px}}
+.wear-strip figure img{width:100%;height:auto;aspect-ratio:800/603;object-fit:cover;display:block}
+@media (min-width:760px){.wear-strip{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:18px}}

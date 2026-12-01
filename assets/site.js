@@ -256,6 +256,23 @@
   }
   if (cl) { $$('input[name="cl-coll"]').forEach(function (r) { r.addEventListener('change', renderChecklist); }); document.addEventListener('cart:change', renderChecklist); renderChecklist(); }
 
+
+  /* reveal on scroll (skipped for reduced motion; content is visible without JS) */
+  if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var rvSel = '.sec-head,.coll-card,.sheet,.card,.bundle,.wear-strip figure,.chips li,.newrows li,.panel,.ops,.msg,.flow li,.soon,.complete,.banner-b,.faq details';
+    var rvEls = $$(rvSel).filter(function (el) { return el.getBoundingClientRect().top > innerHeight * 0.9 && !el.closest('.wear-strip,.rail'); });
+    if (rvEls.length) {
+      document.documentElement.classList.add('js-rv');
+      rvEls.forEach(function (el) {
+        el.classList.add('rv');
+        var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--d', Math.min(sib, 5) * 0.07 + 's');
+      });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      rvEls.forEach(function (el) { io.observe(el); });
+      window.addEventListener('beforeprint', function () { rvEls.forEach(function (el) { el.classList.add('in'); }); });
+    }
+  }
   window.addEventListener('storage', function (e) { if (e.key === KEY) { cart = load(); render(); document.dispatchEvent(new CustomEvent('cart:change')); } });
   render();
 })();

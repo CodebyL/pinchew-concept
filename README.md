@@ -1,5 +1,8 @@
 # PINCHEW sample store design
 
-Clickable concept for PINCHEW (collectible enamel pins). Sample only: products, prices and reviews are examples, the cart is browser-only and forms send nothing. Built as plain HTML/CSS/JS so sections map to a Shopify theme later.
+Clickable concept for PINCHEW (collectible enamel pins). Sample only: products, prices and reviews are examples, the cart is browser-only and forms send nothing.
 
-Source and build script: see the `pinchew-sample-source.zip` delivered with the review.
+- `/` Concept B (chosen by Geo, Dec 1, 2026): modern, in the logo's look
+- `/a/` Concept A: dark navy and gold store
+- `/admin-demo/` sample admin dashboard
+- `/modern/` old links, redirect to `/`

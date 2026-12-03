@@ -321,7 +321,7 @@
 
   /* reveal on scroll (skipped for reduced motion; content is visible without JS) */
   if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var rvSel = '.sec-head,.coll-card,.sheet,.card,.bundle,.wear-strip figure,.chips li,.newrows li,.panel,.ops,.msg,.flow li,.soon,.complete,.banner-b,.faq details';
+    var rvSel = '.sec-head,.wear-strip figure,.chips li,.panel:not(.bb-pins),.ops,.msg,.flow li,.soon,.banner-b,.faq details';
     var rvEls = $$(rvSel).filter(function (el) { return el.getBoundingClientRect().top > innerHeight * 0.9 && !el.closest('.wear-strip,.rail'); });
     if (rvEls.length) {
       document.documentElement.classList.add('js-rv');

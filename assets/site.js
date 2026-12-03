@@ -10,13 +10,14 @@
 
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return memCart; } }
   function save(c) { memCart = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } render(); document.dispatchEvent(new CustomEvent('cart:change')); }
-  var cart = load();
+  var cart = load().filter(function (l) { return l && (l.type === 'bundle' ? C.bundles[l.id] : C.pins[l.id]); });
+  var cents = function (n) { return Math.round(n * 100); };
 
   function lineInfo(l) {
     if (l.type === 'bundle') {
       var b = C.bundles[l.id]; if (!b) return null;
       var pins = l.picks && l.picks.length ? l.picks : b.pins;
-      return { name: b.name, price: b.price, sub: b.kind + ': ' + pins.map(function (p) { return C.pins[p] ? C.pins[p].name : p; }).join(', '), pins: pins, accent: b.accent, url: C.root + 'bundles.html#' + b.id };
+      return { name: b.name, price: b.price, save: b.save, sub: 'Your picks: ' + pins.map(function (p) { return C.pins[p] ? C.pins[p].name : p; }).join(', '), pins: pins, accent: b.accent, url: C.root + 'bundles.html?b=' + b.id + '#builder' };
     }
     var p = C.pins[l.id]; if (!p) return null;
     return { name: p.name, price: p.price, sub: (l.variant ? 'Color: ' + l.variant + ' (sample)' : p.collName), pins: [l.id], accent: p.accent, url: C.root + p.url };
@@ -49,7 +50,7 @@
         return '<div class="cart-line">' +
           '<div class="cart-thumb" style="--c:' + info.accent + '"><div class="stack">' + thumbs + '</div></div>' +
           '<div><h3><a href="' + info.url + '">' + info.name + '</a></h3><small>' + info.sub + '</small>' +
-          '<small><span class="tag">Sample price</span> ' + money(info.price) + ' each</small>' +
+          '<small><span class="tag">Proposed price</span> ' + money(info.price) + ' each' + (info.save ? ', saves ' + money(info.save) : '') + '</small>' +
           '<div class="qty" role="group" aria-label="Quantity for ' + info.name + '">' +
           '<button type="button" data-dec="' + i + '" aria-label="Decrease quantity">&minus;</button>' +
           '<output aria-live="polite">' + l.qty + '</output>' +
@@ -58,8 +59,16 @@
           '</div>';
       }).join('');
     }
-    var st = cart.reduce(function (a, l) { var i = lineInfo(l); return a + (i ? i.price * l.qty : 0); }, 0);
+    var stc = cart.reduce(function (a, l) { var i = lineInfo(l); return a + (i ? cents(i.price) * l.qty : 0); }, 0), st = stc / 100;
     $('#cart-subtotal').textContent = money(st);
+    if (C.ship && $('#cart-ship')) {
+      var freeC = cents(C.ship.free), isFree = stc >= freeC, shipC = !cart.length ? 0 : (isFree ? 0 : cents(C.ship.rate));
+      $('#cart-ship').textContent = !cart.length ? '$0.00' : (isFree ? 'Free' : money(shipC / 100));
+      $('#cart-total').textContent = money((stc + shipC) / 100);
+      var m = $('#ship-meter'); m.hidden = !cart.length;
+      $('#ship-msg').textContent = isFree ? 'You get free standard shipping.' : 'You\'re ' + money((freeC - stc) / 100) + ' away from free shipping.';
+      $('#ship-bar').style.width = Math.min(100, stc / freeC * 100) + '%';
+    }
     $('#cart-checkout').disabled = !cart.length;
   }
 
@@ -215,8 +224,34 @@
     apply();
   }
 
+  /* build your own bundle (sample feature, browser only) */
+  var bld = $('#builder');
+  function updBuilder() {
+    if (!bld) return;
+    var r = $('input[name="bb"]:checked', bld); if (!r) return;
+    var b = C.bundles[r.value];
+    var pool = $('[data-pool="' + b.ptype + '"]', bld);
+    $$('[data-pool]', bld).forEach(function (pl) { pl.hidden = pl !== pool; if (pl !== pool) $$('input', pl).forEach(function (x) { x.checked = false; }); });
+    $$('[data-pool-note]', bld).forEach(function (n) { n.hidden = n.getAttribute('data-pool-note') !== b.ptype; });
+    var picked = $$('input', pool).filter(function (x) { return x.checked; });
+    picked.slice(b.count).forEach(function (x) { x.checked = false; });
+    var n = Math.min(picked.length, b.count);
+    $$('input', pool).forEach(function (x) { x.disabled = !x.checked && n >= b.count; x.closest('label').classList.toggle('off', x.disabled); });
+    $('#bb-need').textContent = b.count;
+    $('#bb-status').textContent = n + ' of ' + b.count + ' picked' + (n === b.count ? '. Ready to add.' : '');
+    $('#bb-math').textContent = b.name + ': ' + money(b.price) + '. One by one: ' + money(b.regular) + '. You save ' + money(b.save) + '.';
+    var btn = $('#bb-add'); btn.dataset.addBundle = r.value; btn.disabled = n !== b.count;
+    btn.textContent = 'Add ' + b.name + ' to cart';
+  }
+  if (bld) {
+    var want = null; try { want = new URLSearchParams(location.search).get('b'); } catch (e) { }
+    if (want && C.bundles[want]) { var wr = $('#bb-' + want); if (wr) wr.checked = true; }
+    bld.addEventListener('change', updBuilder); updBuilder();
+  }
+
   /* pick 3 */
   function updatePick() {
+    if (bld) { updBuilder(); return; }
     var box = $('#pick3'); if (!box) return;
     var ch = $$('input', box).filter(function (x) { return x.checked; }).length;
     $$('input', box).forEach(function (x) { x.disabled = !x.checked && ch >= 3; });

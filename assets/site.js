@@ -22,6 +22,19 @@
     var p = C.pins[l.id]; if (!p) return null;
     return { name: p.name, price: p.price, sub: (l.variant ? 'Color: ' + l.variant + ' (sample)' : p.collName), pins: [l.id], accent: p.accent, url: C.root + p.url };
   }
+  var GKEY = KEY + '-gift';
+  function giftState() { try { return JSON.parse(localStorage.getItem(GKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function giftBlock() {
+    var g = giftState();
+    return '<div class="gift"><label class="check"><input type="checkbox" id="gift-on"' + (g.on ? ' checked' : '') + '> This order is a gift <span class="tag">Sample feature</span></label>' +
+      '<div class="field gift-note"' + (g.on ? '' : ' hidden') + '><label for="gift-note">Gift note (optional)</label><textarea id="gift-note" maxlength="200" rows="3">' + (g.note || '').replace(/[<&>]/g, function (c) { return { '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]; }) + '</textarea><p class="fine">Up to 200 characters. Sample only.</p></div></div>';
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'gift-on') { var g = giftState(); g.on = e.target.checked; try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch (x) { } var n = $('.gift-note'); if (n) n.hidden = !g.on; }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'gift-note') { var g = giftState(); g.note = e.target.value; try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch (x) { } }
+  });
   function nudge() {
     if (!C.bundles['creative-trio']) return '';
     var singles = { standard: 0, imoji: 0 };
@@ -67,7 +80,7 @@
           '<button type="button" data-inc="' + i + '" aria-label="Increase quantity">+</button></div></div>' +
           '<div style="text-align:right"><strong>' + money(info.price * l.qty) + '</strong><br><button type="button" class="link-btn" data-rm="' + i + '">Remove<span class="sr"> ' + info.name + '</span></button></div>' +
           '</div>';
-      }).join('') + nudge();
+      }).join('') + nudge() + giftBlock();
     }
     var stc = cart.reduce(function (a, l) { var i = lineInfo(l); return a + (i ? cents(i.price) * l.qty : 0); }, 0), st = stc / 100;
     $('#cart-subtotal').textContent = money(st);
@@ -101,10 +114,13 @@
       if (picks) { $$(t.dataset.picksFrom + ' input').forEach(function (x) { x.checked = false; }); updatePick(); }
     }
     else if (t.hasAttribute('data-open-cart')) { e.preventDefault(); openDrawer('#cart', t); }
+    else if (t.hasAttribute('data-open-search')) { openDrawer('#search', t); setTimeout(function () { var si = $('#search-input'); if (si) si.focus(); }, 60); }
+    else if (t.hasAttribute('data-save-pin')) { toggleSaved(t.getAttribute('data-save-pin')); }
+    else if (t.hasAttribute('data-open-dialog')) { var dg = $(t.getAttribute('data-open-dialog')); if (dg && dg.showModal) { dg._opener = t; dg.showModal(); } }
     else if (t.hasAttribute('data-open-menu')) { openDrawer('#menu', t); }
     else if (t.hasAttribute('data-close')) { closeDrawers(); }
     else if (t.id === 'cart-checkout') { var d = $('#checkout-dialog'); if (d && d.showModal) d.showModal(); }
-    else if (t.hasAttribute('data-close-dialog')) { t.closest('dialog').close(); }
+    else if (t.hasAttribute('data-close-dialog')) { var cdg = t.closest('dialog'); cdg.close(); if (cdg._opener) cdg._opener.focus(); }
   });
   function focusAfter(sel) { var el = $(sel) || $('#cart-close'); if (el) el.focus(); }
 
@@ -319,6 +335,48 @@
       window.addEventListener('beforeprint', function () { rvEls.forEach(function (el) { el.classList.add('in'); }); });
     }
   }
+  /* search (sample, searches this site only) */
+  var si = $('#search-input');
+  if (si && C.search) {
+    var norm = function (x) { return x.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
+    si.addEventListener('input', function () {
+      var q = norm(si.value), out = $('#search-results'), st = $('#search-status');
+      if (!q) { out.innerHTML = ''; st.textContent = 'Try "crown", "flag" or "bundle".'; return; }
+      var words = q.split(' ');
+      var hits = C.search.filter(function (r) { var hay = norm(r.t + ' ' + r.s + ' ' + r.k); return words.every(function (w) { return hay.indexOf(w) > -1; }); }).slice(0, 12);
+      st.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results for "' + si.value + '". Try a collection name like THE BLOCK.';
+      out.innerHTML = hits.map(function (r) {
+        var th = r.id && C.pins[r.id] ? C.pins[r.id].svg : '';
+        return '<li><a href="' + C.root + r.u + '"><span class="sr-thumb" aria-hidden="true">' + th + '</span><span><b>' + r.t + '</b><span class="fine">' + r.k + ', ' + r.s + '</span></span></a></li>';
+      }).join('');
+    });
+  }
+
+  /* saved pins (this browser only) */
+  var SKEY = KEY + '-saved';
+  function savedList() { try { var v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) ? v.filter(function (i) { return C.pins[i]; }) : []; } catch (e) { return []; } }
+  function toggleSaved(id) {
+    var l = savedList(), i = l.indexOf(id), on = i < 0;
+    if (on) l.push(id); else l.splice(i, 1);
+    try { localStorage.setItem(SKEY, JSON.stringify(l)); } catch (e) { }
+    paintSaved(); toast(C.pins[id].name + (on ? ' saved' : ' removed from saved pins'));
+  }
+  function paintSaved() {
+    var l = savedList();
+    $$('[data-save-pin]').forEach(function (b) {
+      if (b.classList.contains('link-btn')) return;
+      var on = l.indexOf(b.getAttribute('data-save-pin')) > -1, nm = C.pins[b.getAttribute('data-save-pin')].name;
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Saved: ' : 'Save ') + nm);
+    });
+    var box = $('#saved-list'); if (!box) return;
+    box.innerHTML = l.length ? '<ul class="saved-grid">' + l.map(function (id) {
+      var p = C.pins[id];
+      return '<li><a href="' + C.root + p.url + '"><span class="sv-img" style="--c:' + p.accent + '" aria-hidden="true">' + p.svg + '</span><b>' + p.name + '</b><span class="fine">' + money(p.price) + ' proposed price</span></a>' +
+        '<button type="button" class="link-btn" data-save-pin="' + id + '" aria-pressed="true">Remove<span class="sr"> ' + p.name + '</span></button></li>';
+    }).join('') + '</ul>' : '<div class="panel saved-empty"><p><strong>No saved pins yet.</strong> Tap the heart on any pin to save it here.</p><a class="btn btn--sm" href="' + C.root + 'index.html#collections">Browse collections</a></div>';
+  }
+  paintSaved();
+
   window.addEventListener('storage', function (e) { if (e.key === KEY) { cart = load(); render(); document.dispatchEvent(new CustomEvent('cart:change')); } });
   render();
 })();

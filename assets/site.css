@@ -875,3 +875,62 @@ fieldset{min-width:0}
 @media (max-width:360px){.pk{grid-template-columns:auto 38px minmax(0,1fr) auto;gap:6px;padding:6px 8px}.pk-img .pin{width:38px;height:38px}.pk-name{font-size:.9rem}.bb-opts{gap:8px}.bb-opts label{padding:10px}}
 @media (max-width:380px){.sample-banner{font-size:.68rem;padding:5px 10px}.tile--hero{padding:20px 18px}.tile--hero h1{font-size:2.8rem}.tile--hero .lede{font-size:1rem;line-height:1.5}.tile--hero .hero-actions{margin:16px 0 12px}.site-head{padding:6px 0}.site-head .head-row{min-height:62px}}
 @media (max-width:759px) and (max-height:700px){.tile--hero .lede{font-size:.98rem}.tile--hero h1{margin-bottom:.2em}.tile--hero .hero-actions{margin:14px 0 10px}}
+
+/* =====================================================================
+   v4 ($5k pass): richer menus, hero tile, footer, cart, product page
+   ===================================================================== */
+.price,.price-row,.bb-price,.pk-price,.subtotal,.ship-line,.cart-line strong,.tile-big,.countdown b{font-variant-numeric:tabular-nums}
+
+/* shop menus show a real pin from each collection */
+.mpin{flex:none;width:48px;height:48px;border-radius:14px;background:var(--c);border:2px solid var(--navy);display:grid;place-items:center;overflow:hidden}
+.mpin .pin{width:40px;height:40px;object-fit:contain}
+.shop-panel{width:min(620px,86vw);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shop-panel a{padding:10px 12px;align-items:center}
+.shop-panel a span:last-child{font-size:.88rem;line-height:1.35}
+.shop-panel b{font-size:1.05rem;margin-bottom:2px}
+.menu-list .mpin{width:40px;height:40px;border-radius:12px}
+.menu-list .mpin .pin{width:32px;height:32px}
+
+/* hero launch tile with the four pins */
+.tile-mini{display:flex;gap:6px;margin:8px 0 4px}
+.tile-mini .pin{width:46px;height:46px;object-fit:contain;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
+@media (min-width:1100px){.tile-mini .pin{width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px)}}
+.tile--launch .tile-s{font-weight:600}
+
+/* reviews: one honest empty state */
+.rev-panel{display:grid;gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(22px,3.5vw,44px);border:2px solid var(--navy);border-radius:var(--r);background:var(--cream-2);box-shadow:var(--hard)}
+@media (min-width:900px){.rev-panel{grid-template-columns:1.3fr 1fr}}
+.rev-panel h2{margin-bottom:.35em}
+.rev-panel .lede{margin:0}
+.rev-empty{display:grid;justify-items:start;gap:10px;padding:clamp(18px,2.5vw,28px);border-radius:var(--r-sm);background:var(--cream);border:2px solid rgba(20,32,74,.18)}
+.rev-empty p{margin:0}
+.rev-stars{width:150px;height:28px;color:var(--gold)}
+
+/* product page */
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;padding:0}
+.facts li{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--cream-2);border:1.5px solid rgba(20,32,74,.3)}
+@media (min-width:960px){.pdp{align-items:start}.pdp .gallery{position:sticky;top:124px}}
+.pdp h1{font-size:clamp(2.3rem,4.6vw,3.6rem);margin-bottom:.2em}
+.price-row{font-size:1.6rem;margin-bottom:4px}
+
+/* add-to-cart feedback */
+.btn.is-added{background:#BDE8D6!important}
+.btn.is-added::before{content:"";width:16px;height:9px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translate(1px,-2px);flex:none}
+
+/* cart */
+.cart-nudge{margin-top:14px;padding:14px;border-radius:var(--r-sm);background:#BDE8D6;border:2px solid var(--navy);display:grid;gap:10px;justify-items:start}
+.cart-nudge p{margin:0;font-size:.92rem;line-height:1.45}
+.cart-empty{text-align:center;padding:28px 8px}
+
+/* footer */
+.foot-trust{list-style:none;margin:0 0 clamp(32px,4vw,48px);padding:0 0 clamp(24px,3vw,36px);display:grid;gap:14px 28px;grid-template-columns:1fr;border-bottom:1px solid rgba(255,245,223,.2)}
+@media (min-width:640px){.foot-trust{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.foot-trust{grid-template-columns:repeat(4,1fr)}}
+.foot-trust li{display:flex;gap:10px;align-items:center;font-size:.9rem;line-height:1.35}
+.foot-trust svg{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:var(--butter);color:var(--navy)}
+.foot-trust b{display:block;color:var(--cream)}
+.foot-grid a{opacity:.92}.foot-grid a:hover{opacity:1}
+
+/* collection page toolbar and grid status */
+.toolbar{padding:10px 14px;border-radius:var(--r-sm)}
+#grid-status{margin:12px 0 10px}

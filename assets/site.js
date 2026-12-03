@@ -22,6 +22,16 @@
     var p = C.pins[l.id]; if (!p) return null;
     return { name: p.name, price: p.price, sub: (l.variant ? 'Color: ' + l.variant + ' (sample)' : p.collName), pins: [l.id], accent: p.accent, url: C.root + p.url };
   }
+  function nudge() {
+    if (!C.bundles['creative-trio']) return '';
+    var singles = { standard: 0, imoji: 0 };
+    cart.forEach(function (l) { if (l.type === 'pin' && C.pins[l.id] && singles[C.pins[l.id].ptype] !== undefined) singles[C.pins[l.id].ptype] += l.qty; });
+    var id = singles.standard >= 2 ? 'creative-trio' : (singles.imoji >= 2 ? 'imoji-trio' : null);
+    if (!id) return '';
+    var b = C.bundles[id];
+    return '<div class="cart-nudge"><p><strong>Bundle and save ' + money(b.save) + '.</strong> Pick any ' + b.count + ' ' + (b.ptype === 'imoji' ? 'iMoji' : 'standard') + ' pins as a ' + b.name + ' for ' + money(b.price) + '.</p>' +
+      '<a class="btn btn--sm" href="' + C.root + 'bundles.html?b=' + id + '#builder">Build a ' + b.name + '</a></div>';
+  }
   function count() { return cart.reduce(function (a, l) { return a + l.qty; }, 0); }
   function pinsInCart() {
     var s = {};
@@ -57,7 +67,7 @@
           '<button type="button" data-inc="' + i + '" aria-label="Increase quantity">+</button></div></div>' +
           '<div style="text-align:right"><strong>' + money(info.price * l.qty) + '</strong><br><button type="button" class="link-btn" data-rm="' + i + '">Remove<span class="sr"> ' + info.name + '</span></button></div>' +
           '</div>';
-      }).join('');
+      }).join('') + nudge();
     }
     var stc = cart.reduce(function (a, l) { var i = lineInfo(l); return a + (i ? cents(i.price) * l.qty : 0); }, 0), st = stc / 100;
     $('#cart-subtotal').textContent = money(st);
@@ -82,6 +92,7 @@
       if (t.dataset.qtyFrom) { var inp = $(t.dataset.qtyFrom); q = Math.max(1, Math.min(99, parseInt(inp.value, 10) || 1)); }
       if (t.dataset.variantFrom) { var chk = $(t.dataset.variantFrom + ':checked'); v = chk ? chk.value : null; }
       add({ type: 'pin', id: id, variant: v, qty: q }, C.pins[id].name);
+      t.classList.add('is-added'); clearTimeout(t._ad); t._ad = setTimeout(function () { t.classList.remove('is-added'); }, 1500);
     }
     else if (t.hasAttribute('data-add-bundle')) {
       var bid = t.dataset.addBundle, picks = null;
